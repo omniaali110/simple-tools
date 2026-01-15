@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Tools</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="javascript.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <h1>Simple Tools</h1>
+      <h4 class="sub">Calculator • Calendar • World Clock</h4>
+      <p class="sub">All tools work offline and load fast!</p>
+    </header>
+
+    <main class="container">
+      <!-- TOGGLE: CALCULATOR -->
+      <section class="accordion">
+        <button class="acc-header" type="button" aria-expanded="true">
+          <span>🧮 Calculator</span>
+          <span class="chev">▾</span>
+        </button>
+
+        <div class="acc-body open">
+          <div class="card">
+            <div class="calc">
+              <div class="calc-screen">
+                <div
+                  class="calc-expression"
+                  id="calcExpression"
+                  aria-live="polite"
+                ></div>
+                <input
+                  id="calcInput"
+                  class="calc-input"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="0"
+                  aria-label="Calculator input"
+                />
+              </div>
+
+              <div
+                class="calc-grid"
+                role="group"
+                aria-label="Calculator buttons"
+              >
+                <button class="btn ghost" data-action="clear" type="button">
+                  C
+                </button>
+                <button class="btn ghost" data-action="backspace" type="button">
+                  ⌫
+                </button>
+                <button class="btn ghost" data-value="%" type="button">
+                  %
+                </button>
+                <button class="btn op" data-value="/" type="button">÷</button>
+
+                <button class="btn" data-value="7" type="button">7</button>
+                <button class="btn" data-value="8" type="button">8</button>
+                <button class="btn" data-value="9" type="button">9</button>
+                <button class="btn op" data-value="*" type="button">×</button>
+
+                <button class="btn" data-value="4" type="button">4</button>
+                <button class="btn" data-value="5" type="button">5</button>
+                <button class="btn" data-value="6" type="button">6</button>
+                <button class="btn op" data-value="-" type="button">−</button>
+
+                <button class="btn" data-value="1" type="button">1</button>
+                <button class="btn" data-value="2" type="button">2</button>
+                <button class="btn" data-value="3" type="button">3</button>
+                <button class="btn op" data-value="+" type="button">+</button>
+
+                <button class="btn wide" data-value="0" type="button">0</button>
+                <button class="btn" data-value="." type="button">.</button>
+                <button class="btn equals" data-action="equals" type="button">
+                  =
+                </button>
+              </div>
+
+              <p class="hint">
+                Tip: Keyboard works (Enter = equals, Esc = clear).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOGGLE: CALENDAR -->
+      <section class="accordion">
+        <button class="acc-header" type="button" aria-expanded="false">
+          <span>📅 Calendar</span>
+          <span class="chev">▾</span>
+        </button>
+
+        <div class="acc-body">
+          <div class="card">
+            <div class="calendar-header">
+              <h2>Calendar</h2>
+              <div class="calendar-controls">
+                <button class="btn ghost" id="prevMonth" type="button">
+                  ←
+                </button>
+                <div
+                  class="month-title"
+                  id="monthTitle"
+                  aria-live="polite"
+                ></div>
+                <button class="btn ghost" id="nextMonth" type="button">
+                  →
+                </button>
+                <button class="btn ghost long" id="todayBtn" type="button">
+                  Today
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="calendar-grid"
+              id="calendarGrid"
+              aria-label="Calendar"
+            ></div>
+            <div class="calendar-legend">
+              <span class="dot today"></span> Today
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOGGLE: WORLD CLOCK -->
+      <section class="accordion">
+        <button class="acc-header" type="button" aria-expanded="false">
+          <span>🕒 World Clock</span>
+          <span class="chev">▾</span>
+        </button>
+
+        <div class="acc-body">
+          <div class="card">
+            <h2>World Clock</h2>
+
+            <div class="clock-controls">
+              <label class="label">
+                Add Timezone
+                <select
+                  id="tzSelect"
+                  class="select"
+                  aria-label="Timezone select"
+                ></select>
+              </label>
+              <button class="btn" id="addTzBtn" type="button">Add</button>
+              <button class="btn ghost" id="resetTzBtn" type="button">
+                Reset
+              </button>
+            </div>
+
+            <div
+              class="clock-list"
+              id="clockList"
+              aria-label="World clock list"
+            ></div>
+
+            <p class="hint">Updates every second. Add/remove zones anytime.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Built with Love to be so simple for all *-*</small>
+    </footer>
+  </body>
+</html>
